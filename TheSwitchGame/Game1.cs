@@ -18,9 +18,7 @@ namespace TheSwitchGame
 
         protected override void Initialize()
         {
-            _graphics.PreferredBackBufferWidth = 800;
-            _graphics.PreferredBackBufferHeight = 600;
-            _graphics.ApplyChanges();
+            // TODO: Add your initialization logic here
 
             base.Initialize();
         }
