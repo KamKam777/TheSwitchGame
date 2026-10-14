@@ -2,6 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System;
+using System.Collections.Generic;
 
 namespace TheSwitchGame
 {
@@ -15,6 +16,7 @@ namespace TheSwitchGame
         private Texture2D _pixel;
         private InputManager _input;
         private Player _player;
+        private List<Platform> _platforms;
 
         public Game1()
         {
@@ -25,7 +27,7 @@ namespace TheSwitchGame
 
         protected override void Initialize()
         {
-            var mode = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode;
+            var mode = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode;   
             _graphics.PreferredBackBufferWidth = mode.Width;
             _graphics.PreferredBackBufferHeight = mode.Height;
             _graphics.HardwareModeSwitch = false; // borderless fullscreen
@@ -34,6 +36,13 @@ namespace TheSwitchGame
 
             _input = new InputManager();
             _player = new Player(new Vector2(100, 100));
+
+            _platforms = new List<Platform>
+            {
+                new Platform(new Vector2(0, 700),   new Vector2(1280, 20), Color.Black),
+                new Platform(new Vector2(300, 550), new Vector2(200, 20),  Color.Black),
+                new Platform(new Vector2(600, 400), new Vector2(200, 20),  Color.Black),
+            };
 
             base.Initialize();
         }
@@ -51,7 +60,7 @@ namespace TheSwitchGame
             if (_input.IsDown(Keys.Escape)) Exit();
 
             float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
-            _player.Update(dt, _input, VirtualHeight);
+            _player.Update(dt, _input, _platforms);
 
             base.Update(gameTime);
         }
@@ -70,6 +79,9 @@ namespace TheSwitchGame
 
             _spriteBatch.Begin(transformMatrix: view, samplerState: SamplerState.PointClamp);
             _spriteBatch.Draw(_pixel, new Rectangle(0, 0, VirtualWidth, VirtualHeight), Color.CornflowerBlue);
+
+            foreach (var p in _platforms) p.Draw(_spriteBatch, _pixel);
+
             _player.Draw(_spriteBatch, _pixel);
             _spriteBatch.End();
 
